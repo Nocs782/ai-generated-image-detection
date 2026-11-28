@@ -1,0 +1,23 @@
+{
+  "accuracy": 0.90625,
+  "precision": 0.9012345679012346,
+  "recall": 0.9125,
+  "f1": 0.906832298136646,
+  "confusion_matrix": [
+    [
+      648,
+      72
+    ],
+    [
+      63,
+      657
+    ]
+  ],
+  "images": 1440,
+  "loss": 0.35157111485799153,
+  "dataset": "genimage",
+  "model": "convnextv2-tiny",
+  "fold": 3,
+  "selected_epoch": 14,
+  "manifest_sha256": "6e013723e51da7bfcfa62bf0b6f4a5d0229f7d9e5585a36272fb5972ff50fb1a"
+}

@@ -1,0 +1,36 @@
+{
+  "dataset": "GenImage training sample",
+  "source": "https://huggingface.co/datasets/naatee/genimage-subset-9",
+  "source_revision": "435d4bab5387e8dbd0746f6c63d34c7e8467818f",
+  "source_shards": [
+    "train-00002-of-00054.parquet",
+    "train-00004-of-00054.parquet",
+    "train-00006-of-00054.parquet",
+    "train-00009-of-00054.parquet",
+    "train-00016-of-00054.parquet",
+    "train-00029-of-00054.parquet",
+    "train-00036-of-00054.parquet",
+    "train-00043-of-00054.parquet",
+    "train-00050-of-00054.parquet"
+  ],
+  "seed": 42,
+  "selected_images": 8000,
+  "images_per_class_per_generator": 500,
+  "validation_images_per_group": 50,
+  "folds": 5,
+  "split_counts": {
+    "train": 7200,
+    "val": 800
+  },
+  "fold_counts": {
+    "1": 1440,
+    "2": 1440,
+    "3": 1440,
+    "4": 1440,
+    "5": 1440
+  },
+  "excluded_candidates": {},
+  "genimage_test_reference_images": 10000,
+  "cifake_reference_images": 118664,
+  "manifest_sha256": "6e013723e51da7bfcfa62bf0b6f4a5d0229f7d9e5585a36272fb5972ff50fb1a"
+}

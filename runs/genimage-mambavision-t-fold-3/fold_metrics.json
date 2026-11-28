@@ -1,0 +1,23 @@
+{
+  "accuracy": 0.8902777777777777,
+  "precision": 0.8968926553672316,
+  "recall": 0.8819444444444444,
+  "f1": 0.8893557422969187,
+  "confusion_matrix": [
+    [
+      647,
+      73
+    ],
+    [
+      85,
+      635
+    ]
+  ],
+  "images": 1440,
+  "loss": 0.3478727543519603,
+  "dataset": "genimage",
+  "model": "mambavision-t",
+  "fold": 3,
+  "selected_epoch": 19,
+  "manifest_sha256": "6e013723e51da7bfcfa62bf0b6f4a5d0229f7d9e5585a36272fb5972ff50fb1a"
+}

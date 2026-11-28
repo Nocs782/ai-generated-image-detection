@@ -1,0 +1,29 @@
+{
+  "checkpoint": "runs/cnn-224/best.pt",
+  "selected_epoch": 20,
+  "model": "small-cnn-224",
+  "device": "cuda",
+  "amp": true,
+  "positive_class": "FAKE",
+  "confusion_matrix_order": [
+    "REAL",
+    "FAKE"
+  ],
+  "confusion_matrix_axes": "rows=true labels, columns=predictions",
+  "accuracy": 0.90475,
+  "precision": 0.9017369727047146,
+  "recall": 0.9085,
+  "f1": 0.9051058530510585,
+  "confusion_matrix": [
+    [
+      9010,
+      990
+    ],
+    [
+      915,
+      9085
+    ]
+  ],
+  "images": 20000,
+  "loss": 0.23964025899767877
+}

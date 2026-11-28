@@ -1,0 +1,29 @@
+{
+  "checkpoint": "runs/genimage-convnextv2-tiny-fold-2/best.pt",
+  "selected_epoch": 16,
+  "model": "convnextv2-tiny",
+  "device": "cuda",
+  "amp": true,
+  "positive_class": "FAKE",
+  "confusion_matrix_order": [
+    "REAL",
+    "FAKE"
+  ],
+  "confusion_matrix_axes": "rows=true labels, columns=predictions",
+  "accuracy": 0.4954,
+  "precision": 0.49768308653168125,
+  "recall": 0.9881,
+  "f1": 0.6619548469216855,
+  "confusion_matrix": [
+    [
+      27,
+      9973
+    ],
+    [
+      119,
+      9881
+    ]
+  ],
+  "images": 20000,
+  "loss": 3.8538621224761007
+}

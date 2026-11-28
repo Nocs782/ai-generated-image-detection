@@ -1,0 +1,29 @@
+{
+  "checkpoint": "runs/genimage-mambavision-t-fold-1/best.pt",
+  "selected_epoch": 3,
+  "model": "mambavision-t",
+  "device": "cuda",
+  "amp": true,
+  "positive_class": "FAKE",
+  "confusion_matrix_order": [
+    "REAL",
+    "FAKE"
+  ],
+  "confusion_matrix_axes": "rows=true labels, columns=predictions",
+  "accuracy": 0.47235,
+  "precision": 0.48492612985880174,
+  "recall": 0.8895,
+  "f1": 0.6276682073175034,
+  "confusion_matrix": [
+    [
+      552,
+      9448
+    ],
+    [
+      1105,
+      8895
+    ]
+  ],
+  "images": 20000,
+  "loss": 1.4907963554382324
+}
