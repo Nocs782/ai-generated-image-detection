@@ -8,8 +8,8 @@ from unittest.mock import patch
 import torch
 from torch.utils.data import DataLoader, TensorDataset
 
-from model import build_model
-from train import run_epoch
+from src.model import build_model
+from src.train import run_epoch
 
 
 MAMBA_AVAILABLE = (importlib.util.find_spec("mamba_ssm") is not None
@@ -23,7 +23,7 @@ class MambaDeviceTests(unittest.TestCase):
 
         deterministic = torch.are_deterministic_algorithms_enabled()
         try:
-            with TemporaryDirectory() as folder, patch("train.build_model") as build:
+            with TemporaryDirectory() as folder, patch("src.train.build_model") as build:
                 argv = ["train.py", "--model", "mambavision-t", "--device", "cpu",
                         "--output", str(Path(folder) / "run")]
                 with patch("sys.argv", argv), patch("sys.stderr", new_callable=io.StringIO) as stderr:
@@ -38,7 +38,7 @@ class MambaDeviceTests(unittest.TestCase):
     def test_evaluation_rejects_cpu_before_loading_model(self):
         import evaluate
 
-        with TemporaryDirectory() as folder, patch("evaluate.build_model") as build:
+        with TemporaryDirectory() as folder, patch("src.evaluate.build_model") as build:
             checkpoint = Path(folder) / "best.pt"
             torch.save({"config": {"model": "mambavision-t"}}, checkpoint)
             with patch("sys.argv", ["evaluate.py", str(checkpoint)]), patch("sys.stderr", new_callable=io.StringIO) as stderr:

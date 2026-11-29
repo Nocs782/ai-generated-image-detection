@@ -5,8 +5,8 @@ import torch
 from PIL import Image
 from torch.utils.data import DataLoader, TensorDataset
 
-from model import build_model
-from train import make_transform, run_epoch
+from src.model import build_model
+from src.train import make_transform, run_epoch
 
 
 @unittest.skipUnless(importlib.util.find_spec("timm"), "ConvNeXt requires the optional timm dependency")

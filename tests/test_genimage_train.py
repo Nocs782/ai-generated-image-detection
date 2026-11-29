@@ -10,9 +10,9 @@ from unittest.mock import patch
 from PIL import Image
 import torch
 
-import train
-from prepare_genimage import pixel_digest
-from prepare_genimage_train import GENERATORS, prepare_training_sample
+from src import train
+from src.prepare_genimage import pixel_digest
+from src.prepare_genimage_train import GENERATORS, prepare_training_sample
 
 
 class GenImageTrainingTests(unittest.TestCase):
@@ -48,7 +48,7 @@ class GenImageTrainingTests(unittest.TestCase):
             argv = ["train.py", "--dataset", "genimage", "--model", "small-cnn-224", "--fold", "1",
                     "--device", "cpu", "--epochs", "1", "--batch-size", "8", "--threads", "2",
                     "--augment", "--output", str(output)]
-            with (patch("train.ROOT", root), patch("sys.argv", argv),
+            with (patch("src.train.ROOT", root), patch("sys.argv", argv),
                   patch("sys.stdout", new_callable=io.StringIO) as stdout):
                 train.main()
             self.assertIn("training images: 64; validation images: 16", stdout.getvalue())

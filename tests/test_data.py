@@ -1,6 +1,17 @@
+import io
+import json
+import shutil
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+from zipfile import ZipFile
 
-from prepare_data import make_splits
+from PIL import Image
+
+from src import prepare_data
+
+from src.prepare_data import make_splits
 
 
 class SplitTests(unittest.TestCase):
@@ -27,6 +38,42 @@ class SplitTests(unittest.TestCase):
     def test_insufficient_unique_data_is_rejected(self):
         with self.assertRaises(ValueError):
             make_splits([])
+
+
+    def test_preparation_reuses_tracked_split_and_rejects_a_modified_manifest(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            counts = {"train/REAL": 3, "train/FAKE": 3, "test/REAL": 1, "test/FAKE": 1}
+            with ZipFile(root / "archive.zip", "w") as archive:
+                for color, (group, count) in enumerate(counts.items()):
+                    for index in range(count):
+                        buffer = io.BytesIO()
+                        Image.new("RGB", (32, 32), (65 * color, 65 * index, 0)).save(buffer, "JPEG")
+                        archive.writestr(f"{group}/{index}.jpg", buffer.getvalue())
+
+            manifest = root / "splits/cifake.csv"
+            audit = root / "splits/data_audit.json"
+            with (patch.object(prepare_data, "ROOT", root),
+                  patch.object(prepare_data, "EXPECTED_COUNTS", counts),
+                  patch("sys.stdout", new_callable=io.StringIO)):
+                prepare_data.main()
+                record = json.loads(audit.read_text())
+                record["python"] = "original Python version"
+                audit.write_text(json.dumps(record))
+                original = manifest.read_bytes(), audit.read_bytes()
+                destination = root / "data/cifake"
+                shutil.rmtree(destination)
+                prepare_data.main()
+                self.assertTrue((destination / "test/REAL/0.jpg").is_file())
+                self.assertEqual((manifest.read_bytes(), audit.read_bytes()), original)
+
+                shutil.rmtree(destination)
+                manifest.write_bytes(original[0] + b"changed\n")
+                with self.assertRaisesRegex(ValueError, "saved manifest/audit"):
+                    prepare_data.main()
+                self.assertFalse(destination.exists())
+                self.assertFalse((root / "data/cifake.partial").exists())
+                self.assertEqual(manifest.read_bytes(), original[0] + b"changed\n")
 
 
 if __name__ == "__main__":

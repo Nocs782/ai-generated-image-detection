@@ -12,10 +12,10 @@ from PIL import Image
 import torch
 from torchvision import transforms
 
-import evaluate
-from model import SmallCNN
-from prepare_genimage import GENERATORS, pixel_digest, prepare_archive
-from train import make_transform
+from src import evaluate
+from src.model import SmallCNN
+from src.prepare_genimage import GENERATORS, pixel_digest, prepare_archive
+from src.train import make_transform
 
 
 class GenImageTests(unittest.TestCase):
@@ -92,7 +92,7 @@ class GenImageTests(unittest.TestCase):
                                    "normalization_std": [0.5] * 3}}, checkpoint)
             sentinel = root / "test_metrics.json"
             sentinel.write_text("original CIFAKE results")
-            with patch("evaluate.ROOT", root):
+            with patch("src.evaluate.ROOT", root):
                 data = evaluate.GenImageDataset(make_transform())
                 self.assertEqual(data[0][0].shape, (3, 32, 32))
                 torch.testing.assert_close(data[0][0], data[0][0])
@@ -127,7 +127,7 @@ class GenImageTests(unittest.TestCase):
             root = Path(folder)
             archive, excluded = self.make_archive(root)
             self.prepare(root, archive, excluded)
-            with patch("evaluate.ROOT", root):
+            with patch("src.evaluate.ROOT", root):
                 native = evaluate.GenImageDataset(make_transform(224))
                 diagnostic = evaluate.GenImageDataset(make_transform(224), downsample_32=True)
                 path = root / "data/genimage-test" / diagnostic.rows[0]["path"]
@@ -142,7 +142,7 @@ class GenImageTests(unittest.TestCase):
 
     def test_32px_flag_requires_genimage_before_loading_checkpoint(self):
         argv = ["evaluate.py", "unused.pt", "--genimage-32px"]
-        with patch("sys.argv", argv), patch("evaluate.torch.load") as load, patch("sys.stderr", new_callable=io.StringIO) as stderr:
+        with patch("sys.argv", argv), patch("src.evaluate.torch.load") as load, patch("sys.stderr", new_callable=io.StringIO) as stderr:
             with self.assertRaises(SystemExit) as error:
                 evaluate.main()
             self.assertEqual(error.exception.code, 2)

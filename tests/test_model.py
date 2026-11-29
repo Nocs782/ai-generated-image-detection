@@ -9,10 +9,10 @@ from unittest.mock import patch
 import torch
 from PIL import Image
 
-import evaluate
-import train
-from model import SmallCNN
-from train import CifakeDataset, classification_metrics, make_transform
+from src import evaluate
+from src import train
+from src.model import SmallCNN
+from src.train import CifakeDataset, classification_metrics, make_transform
 
 
 class ModelTests(unittest.TestCase):
@@ -67,7 +67,7 @@ class ModelTests(unittest.TestCase):
                     target.parent.mkdir(parents=True)
                     image.save(target)
                     writer.writerow((relative, 1, split))
-            with patch("train.ROOT", root):
+            with patch("src.train.ROOT", root):
                 torch.manual_seed(42)
                 training = CifakeDataset("train", augment=True)
                 samples = [training[0] for _ in range(6)]
@@ -105,7 +105,7 @@ class ModelTests(unittest.TestCase):
             output = root / "cnn-224"
             args = ["train.py", "--model", "small-cnn-224", "--device", "cpu", "--augment",
                     "--epochs", "1", "--threads", "2", "--output", str(output)]
-            with patch("train.ROOT", root), patch("sys.stdout", new_callable=io.StringIO):
+            with patch("src.train.ROOT", root), patch("sys.stdout", new_callable=io.StringIO):
                 with patch("sys.argv", args):
                     train.main()
                 config = json.loads((output / "config.json").read_text())
@@ -117,7 +117,7 @@ class ModelTests(unittest.TestCase):
 
                 with (
                     patch("sys.argv", ["evaluate.py", str(output / "best.pt")]),
-                    patch("evaluate.make_transform", wraps=make_transform) as evaluation_transform,
+                    patch("src.evaluate.make_transform", wraps=make_transform) as evaluation_transform,
                 ):
                     evaluate.main()
                 evaluation_transform.assert_called_once_with(224, config["normalization_mean"],
@@ -144,7 +144,7 @@ class ModelTests(unittest.TestCase):
             torch.save({"model": model.state_dict(), "epoch": 1,
                         "config": {"threads": 2, "normalization_mean": [0.5] * 3,
                                    "normalization_std": [0.5] * 3}}, checkpoint)
-            with patch("train.ROOT", root), patch("sys.argv", ["evaluate.py", str(checkpoint)]), patch("sys.stdout", new_callable=io.StringIO):
+            with patch("src.train.ROOT", root), patch("sys.argv", ["evaluate.py", str(checkpoint)]), patch("sys.stdout", new_callable=io.StringIO):
                 evaluate.main()
             metrics = json.loads((root / "test_metrics.json").read_text())
             self.assertEqual(metrics["images"], 2)

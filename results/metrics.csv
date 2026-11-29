@@ -1,0 +1,19 @@
+training_dataset,test_dataset,resize,model,epoch,images,accuracy_pct,fake_precision_pct,fake_recall_pct,fake_f1_pct,real_recall_pct,metrics_file
+CIFAKE,CIFAKE,standard,CNN-32,20,20000,95.7450,95.9241,95.5500,95.7367,95.9400,cnn-baseline/test_metrics.json
+CIFAKE,CIFAKE,standard,CNN-32 + augmentation,20,20000,95.6450,95.6222,95.6700,95.6461,95.6200,cnn-augmented/test_metrics.json
+CIFAKE,CIFAKE,standard,CNN-224,20,20000,90.4750,90.1737,90.8500,90.5106,90.1000,cnn-224/test_metrics.json
+CIFAKE,CIFAKE,standard,ConvNeXt V2-Tiny,11,20000,98.1950,98.0461,98.3500,98.1978,98.0400,convnextv2/test_metrics.json
+CIFAKE,CIFAKE,standard,MambaVision-T,20,20000,97.4300,96.9976,97.8900,97.4418,96.9700,mambavision/test_metrics.json
+CIFAKE,GenImage,standard,CNN-32,20,10000,58.9800,59.8768,54.4400,57.0291,63.5200,cnn-baseline/genimage_metrics.json
+CIFAKE,GenImage,standard,CNN-32 + augmentation,20,10000,59.5700,60.2397,56.3000,58.2032,62.8400,cnn-augmented/genimage_metrics.json
+CIFAKE,GenImage,standard,CNN-224,20,10000,49.0700,49.5145,94.8400,65.0614,3.3000,cnn-224/genimage_metrics.json
+CIFAKE,GenImage,standard,ConvNeXt V2-Tiny,11,10000,49.5500,49.7524,90.4400,64.1919,8.6600,convnextv2/genimage_metrics.json
+CIFAKE,GenImage,standard,MambaVision-T,20,10000,49.0100,49.4949,97.0200,65.5496,1.0000,mambavision/genimage_metrics.json
+CIFAKE,GenImage,32px intermediate,CNN-32,20,10000,58.9800,59.8768,54.4400,57.0291,63.5200,cnn-baseline/genimage_32px_metrics.json
+CIFAKE,GenImage,32px intermediate,CNN-32 + augmentation,20,10000,59.5700,60.2397,56.3000,58.2032,62.8400,cnn-augmented/genimage_32px_metrics.json
+CIFAKE,GenImage,32px intermediate,CNN-224,20,10000,58.4600,58.8125,56.4600,57.6122,60.4600,cnn-224/genimage_32px_metrics.json
+CIFAKE,GenImage,32px intermediate,ConvNeXt V2-Tiny,11,10000,59.8800,60.0203,59.1800,59.5972,60.5800,convnextv2/genimage_32px_metrics.json
+CIFAKE,GenImage,32px intermediate,MambaVision-T,20,10000,59.8100,59.4636,61.6400,60.5323,57.9800,mambavision/genimage_32px_metrics.json
+GenImage,CIFAKE,standard,CNN-224,15,20000,50.1000,50.0501,99.9900,66.7089,0.2100,genimage-small-cnn-224-fold-4/test_metrics.json
+GenImage,CIFAKE,standard,ConvNeXt V2-Tiny,16,20000,49.5400,49.7683,98.8100,66.1955,0.2700,genimage-convnextv2-tiny-fold-2/test_metrics.json
+GenImage,CIFAKE,standard,MambaVision-T,3,20000,47.2350,48.4926,88.9500,62.7668,5.5200,genimage-mambavision-t-fold-1/test_metrics.json

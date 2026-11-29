@@ -1,7 +1,9 @@
+"""Build the three detector architectures used in the experiments."""
+
 import os
 from pathlib import Path
 
-from torch import nn
+from torch import Tensor, nn
 
 
 CONVNEXT_NAME = "convnextv2_tiny.fcmae_ft_in1k"
@@ -13,7 +15,7 @@ CNN_MODELS = ("small-cnn", "small-cnn-224")
 class SmallCNN(nn.Module):
     """Binary classifier for RGB images with adaptive pooling; returns raw class logits."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__()
         self.features = nn.Sequential(
             nn.Conv2d(3, 32, kernel_size=3, padding=1),
@@ -29,16 +31,17 @@ class SmallCNN(nn.Module):
         )
         self.classifier = nn.Linear(128, 2)
 
-    def forward(self, images):
+    def forward(self, images: Tensor) -> Tensor:
         return self.classifier(self.features(images).flatten(1))
 
 
-def build_model(name="small-cnn", pretrained=False):
+def build_model(name: str = "small-cnn", pretrained: bool = False) -> nn.Module:
+    """Build a two-class model, with pretrained weights when requested."""
     if name in CNN_MODELS:
         return SmallCNN()
     if name not in ("convnextv2-tiny", "mambavision-t"):
         raise ValueError(f"Unknown model: {name}")
-    cache = Path(__file__).resolve().parent / "data/.cache"
+    cache = Path(__file__).resolve().parents[1] / "data/.cache"
     os.environ.setdefault("HF_HOME", str(cache / "huggingface"))
     os.environ.setdefault("HF_MODULES_CACHE", str(cache / "huggingface/modules"))
     os.environ.setdefault("TORCH_HOME", str(cache / "torch"))

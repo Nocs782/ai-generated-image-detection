@@ -11,3 +11,11 @@ data/
 .env.*
 .aws
 /presentation/
+/runs/
+/release/
+*.zip.partial
+.ipynb_checkpoints/
+.ruff_cache/
+/checkpoints/
+/checkpoints.tar.gz
+/SHA256SUMS
